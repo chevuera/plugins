@@ -1,0 +1,11 @@
+{
+  "name": "schrijfhoek",
+  "version": "1.0.0",
+  "description": "Een veilige schrijfhoek voor Jadah (8) en Gyanna (9): samen brieven, gedichten, verhaaltjes, kaartjes en meer schrijven, met een lieve schrijfcoach die helpt maar niet overneemt.",
+  "author": {
+    "name": "Che"
+  },
+  "repository": "https://github.com/chevuera/plugins",
+  "license": "MIT",
+  "keywords": ["kinderen", "schrijven", "brieven", "gedichten", "nederlands", "taal"]
+}

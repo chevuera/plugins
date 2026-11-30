@@ -19,6 +19,11 @@
       "name": "che-lyric-studio",
       "source": "./che-lyric-studio",
       "description": "Eén lyric-skill met stijlkeuze: CHE (eigen stem), APOCALYPS (duistere underground-rap), PUNCHLINE (woordspel) of LIED (bachata, trova, ballad), of een mix."
+    },
+    {
+      "name": "schrijfhoek",
+      "source": "./schrijfhoek",
+      "description": "Schrijfhoek voor Jadah (8) en Gyanna (9): een vriendelijke Nederlandse schrijfcoach voor brieven, gedichten, verhaaltjes en meer."
     }
   ]
 }
