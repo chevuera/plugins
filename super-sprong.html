@@ -677,6 +677,9 @@ const LEVELS = [
   } },
 ];
 
+{ const ALL = LEVELS.slice(); LEVELS.length = 0; [0, 1, 2, 5, 9].forEach(i => LEVELS.push(ALL[i])); }
+const NL = LEVELS.length;
+
 /* ====================================================================
    TOESTAND
    ==================================================================== */
@@ -1312,7 +1315,7 @@ function drawOverlay(title, sub, tcol) {
   if (sub) T(sub, W / 2, 130, '#fff', 13, 'center');
 }
 const CARD_X = [90, 240, 390];
-const LV_X = [48, 144, 240, 336, 432], LV_Y = [50, 130], LV_W = 90, LV_H = 74;
+const LV_X = [48, 144, 240, 336, 432], LV_Y = [80], LV_W = 90, LV_H = 74;
 
 function render() {
   drawBG();
@@ -1346,7 +1349,7 @@ function render() {
   if (state === 'title') {
     ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(0, 0, W, H);
     T('SUPER SPRONG', W / 2, 36, '#ff4a3a', 38, 'center');
-    T('10 levels vol vijanden en power-ups', W / 2, 84, '#ffd633', 12, 'center');
+    T('5 levels vol vijanden en power-ups', W / 2, 84, '#ffd633', 12, 'center');
     T('Tik om te kiezen en te starten', W / 2, 108, frame % 60 < 36 ? '#fff' : '#ffd633', 15, 'center');
     T('◀ ▶ lopen    ▲ springen    🔥 vuurballen', W / 2, 132, '#cfe8ff', 11, 'center');
   } else if (state === 'select') {
@@ -1363,7 +1366,7 @@ function render() {
   } else if (state === 'levels') {
     ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, H);
     T('KIES EEN LEVEL', W / 2, 12, '#ffd633', 24, 'center');
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < NL; i++) {
       const cx = LV_X[i % 5], y = LV_Y[(i / 5) | 0], on = i === lvlSel, ok = done.includes(i);
       ctx.fillStyle = on ? 'rgba(255,255,255,.3)' : 'rgba(255,255,255,.14)'; ctx.fillRect(cx - LV_W / 2, y, LV_W, LV_H);
       ctx.lineWidth = 3; ctx.strokeStyle = on ? '#ffd633' : ok ? '#5ae07a' : 'rgba(255,255,255,.5)'; ctx.strokeRect(cx - LV_W / 2, y, LV_W, LV_H);
@@ -1382,22 +1385,22 @@ function render() {
   }
   if (state === 'over') drawOverlay('GAME OVER', stateT > 40 ? 'Tik om een level te kiezen' : '', '#ff4a3a');
   if (state === 'end') {
-    if (lvl < 9) { drawOverlay('LEVEL ' + (lvl + 1) + ' GEHAALD!', 'Score: ' + score + '   Munten: ' + coins, '#ffd633'); if (stateT > 60) T('Tik voor level ' + (lvl + 2) + ': ' + LEVELS[lvl + 1].name, W / 2, 160, '#fff', 12, 'center'); }
-    else { drawOverlay('JE HEBT GEWONNEN!', 'Alle 10 levels gehaald!  Score: ' + score, '#ffd633'); if (stateT > 60) T('Tik om terug te gaan', W / 2, 160, '#fff', 12, 'center'); }
+    if (lvl < NL - 1) { drawOverlay('LEVEL ' + (lvl + 1) + ' GEHAALD!', 'Score: ' + score + '   Munten: ' + coins, '#ffd633'); if (stateT > 60) T('Tik voor level ' + (lvl + 2) + ': ' + LEVELS[lvl + 1].name, W / 2, 160, '#fff', 12, 'center'); }
+    else { drawOverlay('JE HEBT GEWONNEN!', 'Alle 5 levels gehaald!  Score: ' + score, '#ffd633'); if (stateT > 60) T('Tik om terug te gaan', W / 2, 160, '#fff', 12, 'center'); }
   }
 }
 
 /* ====================================================================
    INVOER
    ==================================================================== */
-function startSel(i) { pick(i); state = 'levels'; stateT = 0; let n = 0; while (n < 9 && done.includes(n)) n++; lvlSel = n; }
+function startSel(i) { pick(i); state = 'levels'; stateT = 0; let n = 0; while (n < NL - 1 && done.includes(n)) n++; lvlSel = n; }
 function tapStart(src) {
   unlock();
   if (state === 'title') { state = 'select'; stateT = 0; }
   else if (state === 'select') { if (src === 'jump') startSel(sel); }
   else if (state === 'levels') { if (src === 'jump') startLevel(lvlSel, true); }
   else if (state === 'over' && stateT > 40) { state = 'levels'; stateT = 0; }
-  else if (state === 'end' && stateT > 60) { if (lvl < 9) startLevel(lvl + 1, false); else { state = 'levels'; stateT = 0; } }
+  else if (state === 'end' && stateT > 60) { if (lvl < NL - 1) startLevel(lvl + 1, false); else { state = 'levels'; stateT = 0; } }
 }
 const dpad = document.getElementById('dpad'), bl = document.getElementById('bl'), br = document.getElementById('br');
 let dpId = null;
@@ -1410,7 +1413,7 @@ function dpClear() { keys.left = keys.right = false; bl.classList.remove('on'); 
 dpad.addEventListener('pointerdown', e => {
   e.preventDefault(); dpId = e.pointerId; try { dpad.setPointerCapture(e.pointerId); } catch (_) {} dpSet(e);
   if (state === 'select') sel = (sel + (keys.left ? 2 : 1)) % 3;
-  else if (state === 'levels') lvlSel = (lvlSel + (keys.left ? 9 : 1)) % 10;
+  else if (state === 'levels') lvlSel = (lvlSel + (keys.left ? NL - 1 : 1)) % NL;
   tapStart();
 });
 dpad.addEventListener('pointermove', e => { if (e.pointerId === dpId) dpSet(e); });
@@ -1438,7 +1441,7 @@ cv.addEventListener('pointerdown', e => {
   }
   if (state === 'levels') {
     unlock();
-    for (let i = 0; i < 10; i++) { const cx = LV_X[i % 5], yy = LV_Y[(i / 5) | 0]; if (Math.abs(x - cx) < LV_W / 2 && y > yy && y < yy + LV_H) { lvlSel = i; startLevel(i, true); return; } }
+    for (let i = 0; i < NL; i++) { const cx = LV_X[i % 5], yy = LV_Y[(i / 5) | 0]; if (Math.abs(x - cx) < LV_W / 2 && y > yy && y < yy + LV_H) { lvlSel = i; startLevel(i, true); return; } }
     return;
   }
   tapStart();
@@ -1450,7 +1453,7 @@ addEventListener('keydown', e => {
   e.preventDefault(); unlock();
   if (k === 'fire') { if (state === 'play' && !e.repeat) firePressed = true; return; }
   if (state === 'select' && (k === 'left' || k === 'right')) { sel = (sel + (k === 'left' ? 2 : 1)) % 3; return; }
-  if (state === 'levels' && (k === 'left' || k === 'right')) { lvlSel = (lvlSel + (k === 'left' ? 9 : 1)) % 10; return; }
+  if (state === 'levels' && (k === 'left' || k === 'right')) { lvlSel = (lvlSel + (k === 'left' ? NL - 1 : 1)) % NL; return; }
   if (k === 'jump') { if (state !== 'play') tapStart('jump'); else if (!keys.jump) jumpPressed = true; }
   keys[k] = true;
 });
