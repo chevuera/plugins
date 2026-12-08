@@ -41,7 +41,7 @@ Laat de registers niet door elkaar lopen. Een tedere ouder-kindtekst verdraagt g
 
 ## 4. Rijm: elke regel, maar in de conventie van de taal
 
-Elke regel rijmt. De melodie is geen vrijbrief; in de voorbeeldteksten vallen rijmen regelmatig weg en juist dat repareert deze skill. Wissel de rijmvorm per sectie (couplet, kruisrijm, doorlopend rijm, binnenrijm), maar laat geen regel los staan. Zie `rijm-en-flow.md`, punt 5 (rijmvormen en rijmconsistentie).
+Elke regel rijmt. De melodie is geen vrijbrief; in de voorbeeldteksten vallen rijmen regelmatig weg en juist dat repareert deze skill. Gebruik per sectie gepaard rijm (AABB) of monorijm (AAAA), eventueel met doorlopend rijm en binnenrijm; kruisrijm (ABAB) alleen als Che erom vraagt (vaste regel). Laat geen regel los staan. Zie `rijm-en-flow.md`, punt 5 (rijmvormen en rijmconsistentie).
 
 Wat als rijm telt, verschilt per taal. Beoordeel in de taal van de tekst en meng de conventies niet:
 
