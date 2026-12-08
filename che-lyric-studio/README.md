@@ -24,7 +24,11 @@ Noem je geen stijl, dan vraagt Claude eerst welke je wilt. De keuze blijft gelde
 
 Of gewoon in gewone taal ("schrijf een hook in mijn eigen stijl"); de skill wordt dan automatisch geladen.
 
-Commando's: `STIJL:`, `STIJLEN`, `GO`, `16 BARS`, `MAX N TEKENS`, `ALLEEN SONGTEKST`, `NIEUWE KENNIS:`, `TWEE ONAFHANKELIJKE TRACKS`, `CONTROLEER ZONDER HERSCHRIJVEN`, `TWEEDE MENING`, `FUCKING METAFOREN`, `EIGEN STIJL`, plus de modi STRENG en KANKERSTRENG.
+Commando's: `STIJL:`, `STIJLEN`, `GO`, `16 BARS`, `MAX N TEKENS`, `ALLEEN SONGTEKST`, `NIEUWE KENNIS:`, `TWEE ONAFHANKELIJKE TRACKS`, `CONTROLEER ZONDER HERSCHRIJVEN`, `TWEEDE MENING`, `NAKIJKEN`, `WAT HEB JE GELEERD`, `FUCKING METAFOREN`, `EIGEN STIJL`, plus de modi STRENG en KANKERSTRENG.
+
+## Nakijken
+
+Typ `NAKIJKEN` na een tekst. Je krijgt hem terug met een nummer per bar en antwoordt kort: `3 hard`, `7 weg: cliché`, `12 rijm`, `5-8 flow`. Wat je niet noemt is oké. Alleen de afgekeurde bars worden herschreven; je oordelen gaan als lessen het stijlgeheugen in en gelden bij elke volgende tekst. Met `WAT HEB JE GELEERD` zie je wat je per stijl vaak goed- en afkeurt.
 
 ## Stijlgeheugen
 
@@ -57,5 +61,6 @@ che-lyric-studio/
         ├── rijmbank.md
         ├── suno-v6-database.md
         ├── cross-model-review.md
+        ├── nakijken.md               nakijkronde en leerlus
         └── stijlgeheugen-sjabloon.md
 ```

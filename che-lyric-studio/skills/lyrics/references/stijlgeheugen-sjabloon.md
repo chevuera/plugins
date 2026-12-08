@@ -15,4 +15,8 @@
 
 ## Stijlvoorkeuren per stijl (CHE / APOCALYPS / PUNCHLINE / LIED / mix)
 
+## Lessen uit nakijkrondes (regel + stijl + teller, bv. "Leg een beeld niet uit in de regel erna (CHE) (3x)")
+
+## Nakijklog (datum, track, stijl, aantal hard, aantal weg)
+
 ## Open lessen (wat Che nog wil verbeteren)
