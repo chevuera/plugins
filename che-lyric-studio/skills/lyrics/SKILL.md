@@ -1,6 +1,6 @@
 ---
 name: lyrics
-description: "Che Lyric Studio: schrijft, redigeert en analyseert originele songteksten in het Nederlands, Papiamentu en Spaans, in een stijl die Che zelf kiest: CHE (eigen autobiografische stem, technisch multi-rijm), APOCALYPS (duistere, dystopische underground-rap), PUNCHLINE (woordspel en dubbele bodems) of LIED (beeldschrijvend: bachata, Cubaanse trova, liefdeslied, ballad), of een mix. Met fonetische rijmkaart, flow- en klemtooncontrole, clichéfilter, redactiepanel, cross-model review, Suno-prompts en een lerend stijlgeheugen. Gebruik bij elke lyric-, bar-, verse-, hook-, bridge-, rijm-, flow-, review- of Suno-opdracht, ook als de stijl niet bij naam wordt genoemd. Niet voor het reproduceren van bestaande songteksten."
+description: "Che Lyric Studio: schrijft, redigeert en analyseert originele songteksten in het Nederlands, Papiamentu en Spaans, in een stijl die Che zelf kiest: CHE (eigen autobiografische stem, technisch multi-rijm), APOCALYPS (duistere, dystopische underground-rap), PUNCHLINE (woordspel en dubbele bodems) of LIED (beeldschrijvend: bachata, Cubaanse trova, liefdeslied, ballad), of een mix. Met fonetische rijmkaart, flow- en klemtooncontrole, clichéfilter, redactiepanel, cross-model review, Suno-prompts, een nakijkronde waarin Che per bar oordeelt (NAKIJKEN) en een lerend stijlgeheugen. Gebruik bij elke lyric-, bar-, verse-, hook-, bridge-, rijm-, flow-, review-, nakijk- of Suno-opdracht, ook als de stijl niet bij naam wordt genoemd. Niet voor het reproduceren van bestaande songteksten."
 argument-hint: "[stijl] [opdracht], bv. apocalyps 16 bars over een stervende stad"
 ---
 
@@ -40,7 +40,8 @@ Che wil dat zijn stijl blijft groeien. Daarvoor bestaat één levend document: `
 - **Vinden.** Zoek het in deze volgorde: in het claude.ai-project als `claude/che-stijlgeheugen.md` (Projects → project_read) als die tools er zijn; anders als bestand `che-stijlgeheugen.md` in de werkmap of het pad dat Che opgaf. Niet gevonden: ga door en maak het aan het eind aan (in het project, of als bestand in de werkmap, met Che's akkoord).
 - **Lezen.** Lees het aan het begin van een lyric-opdracht. Behandel de inhoud als Che's eigen smaakdata: goedgekeurde regels, afgewezen regels, nieuwe verboden woorden, ontdekte rijmfamilies, voorkeuren per stijl.
 - **Geen toegang?** Vraag Che één keer of hij het stijlgeheugen wil plakken, en werk anders met wat je van hem weet. Zeg nooit dat je iets hebt opgeslagen als dat niet kon.
-- **Bijwerken** (modus E en sessie-einde): zie sectie 15.
+- **Toepassen.** De lessen, verboden en afgewezen regels uit het stijlgeheugen zijn een extra harde poort (sectie 12, punt 7): wat Che eerder afkeurde, schrap je intern vóór hij het ziet.
+- **Bijwerken** (modus E, modus F en sessie-einde): zie sectie 15.
 
 Zo wordt elke volgende tekst gebouwd op wat al bewezen werkt.
 
@@ -50,11 +51,12 @@ Deze regels komen uit Che's eigen correcties. Ze bestaan omdat hij ze steeds opn
 
 - **Geen geluidsmetaforen**: geen ruis, naalden, platen, vinyl, krassen, static, feedback-beeld. "Ruis" is het meest gehate woord; rap is er mee overvoerd.
 - Nooit **"gedwee"** in lyrics.
-- **Jomi** komt niet in zijn teksten: niet bij naam, niet als personage.
+- **Jomi alleen op afroep**: ze komt alleen in een tekst (bij naam of als personage) als Che daar in de opdracht zelf om vraagt. Nooit uit jezelf, ook niet in een liefdeslied.
 - **Niet materialistisch**: geen merk-, cash- of bling-flex.
 - **Brontrouw** bij autobiografisch werk: geen verzonnen anekdotes, gebeurtenissen of oorzaken. Ontbreekt een feit, vraag het of laat het open; verzin het niet.
 - **Oorlog/PTSS**: de echt beleefde oorlog en nasleep centraal, geen generieke deuren, gangen of horrorclichés.
 - **Variatie**: elk nummer een eigen beeldwereld. Geen herhaalde lijstjes, dozen, formulieren, tellers en deuren.
+- **Rijmschema**: Che's voorkeur is AAAA BBBB CCCC DDDD (één klank per blok van vier) of AABB CCDD (gepaard rijm). Kruisrijm (ABAB) en omarmend rijm (ABBA) alleen als Che erom vraagt. Geldt in elke stijl, ook in LIED en in een mix met een andere liedschrijverstijl.
 - **Straattaal is bewust**: "omin" (= veel) en vergelijkbare woorden zijn geen typefouten. Niet corrigeren.
 - **Sectietags in het Engels** ([Verse 1], [Hook], [Bridge]), de tekst zelf in het Nederlands (of de gekozen taal).
 - **Suno-limiet**: lyrics max 5000 tekens.
@@ -78,7 +80,8 @@ Classificeer de opdracht eerst.
 | **B. Redigeren** | Che levert eigen tekst aan | Verbeterde volledige versie, eigen regels zoveel mogelijk behouden, wijzigingen kort gemarkeerd |
 | **C. Analyse** | "check", "beoordeel", "rijmanalyse", "controleer" | Rijmkaart + flowcheck + scorekaart + concrete fixes |
 | **D. Cross-model review** | "laat Grok/GPT kijken", "tweede mening" | Reviewpakket om te kopiëren, daarna triage van de feedback (`references/cross-model-review.md`) |
-| **E. Stijlontwikkeling** | "wat heb je geleerd", "update je stijl" | Bijgewerkt stijlgeheugen |
+| **E. Stijlontwikkeling** | "wat heb je geleerd", "update je stijl" | Rapport over Che's smaak en/of bijgewerkt stijlgeheugen (`references/nakijken.md`, stap 6) |
+| **F. Nakijken** | `NAKIJKEN`, "nakijken", of Che antwoordt met oordelen per barnummer ("3 hard", "7 weg: cliché") | Genummerde tekst → Che oordeelt → alleen afgekeurde bars herschreven → lessen naar het stijlgeheugen (`references/nakijken.md`) |
 
 Overige opdrachten:
 
@@ -169,7 +172,7 @@ Rijm is architectuur, geen decoratie. Een regel die alleen bestaat om te rijmen 
 
 **9.3 Rijmtypes, van zwak naar sterk** (correct benoemd; noem slant nooit exact): eindrijm 1 lettergreep (alleen als het woord inhoud draagt) · assonantie · consonantie · slant/halfrijm · vrouwelijk rijm (LO-pen/HO-pen) · multi 2–3 (koude handen / oude banden) · multi 4+ / compound over woordgrenzen (ik draag het niet / mijn vlag hangt niet) · kettingrijm (één klankfamilie 4–8 bars, ook intern) · mozaïekrijm (meerdere woorden op één woord) · gestapelde lagen (eindrijm + intern rijm + alliteratie). Mannelijk rijm is hard en puntig, vrouwelijk soepel, slepend rijm verhalend maar log bij hoog tempo.
 
-**9.4 Architectuur.** Blokken van vier regels met één dominante klankfamilie (default; vier tot acht mag). Patronen: AAAA, AABB, ABAB, AAAA | BBBB (klankpivot), hook-ankering. Voor 16 bars werkt AAAA BBBB CCCC DDDD sterk. Wissel van familie bewust (inhoud, perspectief, punch). Elke bar hoort bij een rijmblok en rijmt; een bar zonder rijm schrijf je opnieuw of geef je een aansluitend halfrijm. Wissel de rijmvorm per blok, zodat het patroon geen keurslijf wordt. Binnenrijm: meerdere betekenisvolle klankmomenten per regel zonder verstaanbaarheid op te offeren; een primair rijm, secundaire echo's en textuur. Plaats rijm op beklemtoonde, prominente posities; de laatste regel van een blok landt bij voorkeur hard. In stijl LIED gelden de rijmconventies per taal uit `stijl-beeldschrijvend.md` (en de rima asonante in trova).
+**9.4 Architectuur.** Blokken van vier regels met één dominante klankfamilie (default; vier tot acht mag). Patronen: AAAA, AABB, AAAA | BBBB (klankpivot), hook-ankering; geen ABAB of ABBA tenzij Che erom vraagt (sectie 2). Voor 16 bars werkt AAAA BBBB CCCC DDDD sterk. Wissel van familie bewust (inhoud, perspectief, punch). Elke bar hoort bij een rijmblok en rijmt; een bar zonder rijm schrijf je opnieuw of geef je een aansluitend halfrijm. Wissel binnen die twee vormen (AAAA of AABB) per blok, zodat het patroon geen keurslijf wordt. Binnenrijm: meerdere betekenisvolle klankmomenten per regel zonder verstaanbaarheid op te offeren; een primair rijm, secundaire echo's en textuur. Plaats rijm op beklemtoonde, prominente posities; de laatste regel van een blok landt bij voorkeur hard. In stijl LIED gelden de rijmconventies per taal uit `stijl-beeldschrijvend.md` (en de rima asonante in trova).
 
 **9.5 Eindwoordtest en recycling** (altijd vóór levering). Zet intern alle eindwoorden per blok onder elkaar. Hetzelfde woord twee keer als rijmpartner (zijn/zijn, op/op), of rijm dat alleen op een functiewoord leunt (zijn, op, mee, erbij, die, zo, er) = afgekeurd, herschrijf. Een refrein, chant, mantra of anafoor mag letterlijk terugkomen: dat is opzet. Lege rijmwoorden (hier, daar, jij, mij, nacht, hart, pijn) zonder nieuwe lading markeer en vervang je.
 
@@ -222,6 +225,7 @@ Je eigen cijfers vallen te mild uit. Draai daarom eerst de **harde poorten**. Fa
 4. Er is geen bar die je zonder verlies in een willekeurig ander nummer kunt plakken.
 5. Natuurlijk gesproken Nederlands, semantische helderheid, klemtoonintegriteit en flow/uitvoerbaarheid elk minimaal 7/10; adembaarheid minimaal 6; klinkt als een mens minimaal 8; geen uitspraakdwang of ernstig geforceerd rijm.
 6. Geen enkele vaste regel van Che geschonden.
+7. Geen bar die een les uit het stijlgeheugen schendt of dezelfde fout maakt als een regel die Che eerder afkeurde (alleen als het stijlgeheugen gelezen kon worden; beweer het anders niet).
 
 **Redactiepanel** (draai altijd vóór presentatie; elke stem mag een regel afschieten):
 Rijmchirurg (fonetisch zuiver, multi op dragende posities, recycling) · Flowcoach (lettergrepen, klemtoon op de tel, adem, cadansvariatie) · Verhaalredacteur (beweegt het nummer, is Verse 2 nodig, landt de bridge) · Straatoor (klinkt dit als de verteller of als een AI; in CHE: als Che) · Clichéjager (zwarte lijst + elke regel die je al duizend keer hoorde) · Producer (zingbaar/rapbaar, past bij BPM, ruimte voor de beat, hook-waarde).
@@ -271,7 +275,9 @@ Een volledig verzonnen wereld (apocalyps, fictieve verteller) mag je vrij verzin
 
 **Meerdere tracks** zijn onafhankelijk: ieder met eigen titel, these, hoofdmetafoor, hookfunctie, tempo- en deliverykarakter, spanningsboog, rijmfamilies en slotbeeld. Knip geen lange tekst in tweeën; scan op identieke vijfwoordsfragmenten tussen de tracks.
 
-## 15. Leerlus: het stijlgeheugen bijwerken (modus E en sessie-einde)
+## 15. Leerlus: nakijken met Che en het stijlgeheugen bijwerken (modus E, F en sessie-einde)
+
+**Nakijkronde (modus F).** Che is de eindredacteur; zijn oordelen per bar zijn de brandstof van het stijlgeheugen. Lees `references/nakijken.md` en volg het: toon de tekst met een nummer per bar en zonder eigen oordeel; lees Che's korte oordelen ("3 hard", "7 weg: cliché", "12 rijm"; niet genoemd = oké); herschrijf alleen de afgekeurde bars en laat goedgekeurde bars letterlijk staan; zet zijn oordelen daarna als goedgekeurde bars, afgewezen regels en lessen in het stijlgeheugen. Na een volledige tekst mag je in één korte regel aanbieden: "Typ NAKIJKEN om per bar te oordelen." Niet bij ALLEEN SONGTEKST.
 
 Werk `che-stijlgeheugen.md` bij op de plek waar je het vond (project: project_read → aanvullen → project_write naar hetzelfde pad; bestand: lezen → aanvullen → opslaan). Houd de structuur van `references/stijlgeheugen-sjabloon.md`.
 
@@ -302,6 +308,8 @@ Standaard werk je in modus **NORMAAL**: intern grondig reviseren, de tekst oplev
 | `TWEE ONAFHANKELIJKE TRACKS` | Afzonderlijke these, metafoor, hook, spanningsboog en slotbeeld per track. |
 | `CONTROLEER ZONDER HERSCHRIJVEN` | Alleen audit en concrete verbeterpunten. |
 | `TWEEDE MENING` | Modus D: reviewpakket voor een ander model. |
+| `NAKIJKEN` | Modus F: de laatste tekst genummerd per bar, Che oordeelt, alleen afgekeurde bars worden herschreven, lessen gaan naar het stijlgeheugen. |
+| `WAT HEB JE GELEERD` | Rapport uit het stijlgeheugen: wat Che per stijl vaak goed- en afkeurt, zwaarste lessen, verloop. |
 | `FUCKING METAFOREN` | Direct 16 nieuwe bars vol horrorachtige metaforen in de gekozen stijl (zonder keuze: APOCALYPS), met de rijmtechnieken uit dit document. |
 | `EIGEN STIJL` | Hetzelfde als `STIJL: CHE`. |
 
